@@ -138,7 +138,6 @@
 
         <div class="row g-4">
 
-
             <div class="col-md-8">
 
                 <div class="card shadow-sm"
@@ -160,7 +159,7 @@
 
                         <hr>
 
-                        <form method="post" enctype="multipart/form-data">
+                        <form method="post" id="formThing" enctype="multipart/form-data">
 
                             <div class="row g-3">
 
@@ -174,6 +173,7 @@
                                     <input type="text"
                                         class="form-control"
                                         name="name"
+                                        id="name"
                                         placeholder="Enter your name"
                                         required>
 
@@ -190,6 +190,7 @@
                                     <input type="tel"
                                         class="form-control"
                                         name="phone"
+                                        id="phone"
                                         placeholder="Enter your phone number"
                                         pattern="[0-9]{10}"
                                         maxlength="10"
@@ -208,6 +209,7 @@
                                     <input type="text"
                                         class="form-control"
                                         name="pincode"
+                                        id="pincode"
                                         placeholder="Enter your pin code"
                                         pattern="[0-9]{6}"
                                         maxlength="6"
@@ -226,6 +228,7 @@
                                     <input type="number"
                                         class="form-control"
                                         name="ward"
+                                        id="ward"
                                         placeholder="Enter ward number"
                                         min="1"
                                         required>
@@ -243,6 +246,7 @@
                                     <input type="text"
                                         class="form-control"
                                         name="location"
+                                        id="location"
                                         placeholder="Enter street, landmark or area"
                                         required>
 
@@ -258,6 +262,7 @@
 
                                     <select class="form-select"
                                         name="category"
+                                        id="category"
                                         required>
 
                                         <option value="" selected disabled>
@@ -285,11 +290,18 @@
                                     <input type="file"
                                         class="form-control"
                                         name="image"
+                                        id="image"
                                         accept="image/*">
 
                                 </div>
 
-
+                                <div class="mt-3">
+                                    <img
+                                        id="imagePreview"
+                                        class="img-fluid rounded"
+                                        style="max-width: 250px; display: none;"
+                                        alt="Complaint image preview">
+                                </div>
 
                                 <div class="col-12">
 
@@ -300,6 +312,7 @@
                                     <textarea
                                         class="form-control"
                                         name="description"
+                                        id="desc"
                                         rows="4"
                                         placeholder="Describe the problem..."
                                         required></textarea>
@@ -318,7 +331,7 @@
 
                                 </div>
 
-
+                                <div id="formMessage"></div>
 
                                 <div class="col-12">
 
