@@ -9,10 +9,6 @@ const descIn = document.getElementById("desc");
 const locationIn = document.getElementById("location");
 const imagePreview = document.getElementById("imagePreview")
 
-formThing.addEventListener("submit", function(event)=> {
-
-});
-
 function formValidationStuff() {
     const name = nameIn.value.trim();
     const phone = phoneIn.value.trim();
@@ -55,7 +51,7 @@ function formValidationStuff() {
         return false;
     }
 
-    if (description === "") {
+    if (desc === "") {
         alert("Please describe the problem.");
         return false;
     }
@@ -63,3 +59,41 @@ function formValidationStuff() {
     return true;
 }
 
+imageIn.addEventListener("change", () => {
+    const file = imageIn.files[0];
+    
+    if(!file) {
+        imagePreview.style.display = "hidden";
+        return;
+    }
+
+    if(!file.type.startsWith("images/")) {
+        alert("Please enter a valid image.");
+        imageIn.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload() = function(event) {
+        imagePreview.src = event.target.result;
+        imagePreview.style.display = "block";
+    };
+
+    reader.readAsDataURL(file);
+});
+
+let complaints = JSON.parse(localStorage.getItem("complaints")) || []
+
+function readImage(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+    });
+}
+
+formThing.addEventListener("submit", async (event) => {
+    
+});
