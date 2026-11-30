@@ -67,7 +67,7 @@ imageIn.addEventListener("change", () => {
         return;
     }
 
-    if(!file.type.startsWith("images/")) {
+    if(!file.type.startsWith("image/")) {
         alert("Please enter a valid image.");
         imageIn.value = "";
         return;
