@@ -1,4 +1,2 @@
-# Public_griv
-the main 
-
+# CiviConnnect
 link: https://wpd-sla.github.io/Public_griv/
