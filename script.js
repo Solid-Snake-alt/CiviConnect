@@ -95,5 +95,59 @@ function readImage(file) {
 }
 
 formThing.addEventListener("submit", async (event) => {
-    
+    event.preventDefault();
+    if (!formValidationStuff()) {
+        return;
+    }
+
+    const file = imageInput.files[0];
+
+    if (file && file.size > 500 * 1024) {
+        alert("Please select an image smaller than 500 KB.");
+        return;
+    }
+
+    let imageData = null;
+
+    try {
+
+        if (file) {
+            imageData = await readImage(file);
+        }
+
+        const complaint = {
+            id: Date.now(),
+            name: nameIn.value.trim(),
+            phone: phoneIn.value.trim(),
+            pincode: pincodeIn.value.trim(),
+            ward: Number(wardIn.value),
+            location: locationIn.value.trim(),
+            category: categoryIn.value,
+            description: descIn.value.trim(),
+            image: imageData,
+            status: "Pending",
+            date: new Date().toLocaleDateString()
+        };
+
+        complaints.push(complaint);
+
+        localStorage.setItem(
+            "complaints",
+            JSON.stringify(complaints)
+        );
+
+        document.getElementById("formMessage").innerHTML = 
+        `<div class="alert alert-success">
+                Complaint submitted successfully!
+                Your complaint ID is ${complaint.id}.
+        </div>`;
+
+        complaintForm.reset();
+        imagePreview.style.display = "none";
+    }
+
+    catch (error) {
+        console.error("Submission failed:", error);
+        alert("Unable to save complaint. Please try again.");
+    }
 });
