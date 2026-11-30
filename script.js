@@ -79,7 +79,7 @@ imageIn.addEventListener("change", () => {
         imagePreview.src = event.target.result;
         imagePreview.style.display = "block";
     };
-    console.log(typeof reader.onload);
+    //console.log(typeof reader.onload);
     reader.readAsDataURL(file); 
 });
 
