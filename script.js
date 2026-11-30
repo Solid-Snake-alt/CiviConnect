@@ -63,7 +63,7 @@ imageIn.addEventListener("change", () => {
     const file = imageIn.files[0];
     
     if(!file) {
-        imagePreview.style.display = "hidden";
+        imagePreview.style.display = "none";
         return;
     }
 
@@ -75,7 +75,7 @@ imageIn.addEventListener("change", () => {
 
     const reader = new FileReader();
 
-    reader.onload() = function(event) {
+    reader.onload = function(event) {
         imagePreview.src = event.target.result;
         imagePreview.style.display = "block";
     };
