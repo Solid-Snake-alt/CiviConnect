@@ -13,7 +13,7 @@ function formValidationStuff() {
     const name = nameIn.value.trim();
     const phone = phoneIn.value.trim();
     const pincode = pincodeIn.value.trim();
-    const ward = wardIn.value.trim();
+    const ward = Number(wardIn.value.trim());
     const category = categoryIn.value.trim();
     const desc = descIn.value.trim();
     const location = locationIn.value.trim();
@@ -80,7 +80,7 @@ imageIn.addEventListener("change", () => {
         imagePreview.style.display = "block";
     };
 
-    reader.readAsDataURL(file);
+    reader.readAsDataURL(file); 
 });
 
 let complaints = JSON.parse(localStorage.getItem("complaints")) || []
@@ -100,7 +100,7 @@ formThing.addEventListener("submit", async (event) => {
         return;
     }
 
-    const file = imageInput.files[0];
+    const file = imageIn.files[0];
 
     if (file && file.size > 500 * 1024) {
         alert("Please select an image smaller than 500 KB.");
@@ -142,7 +142,7 @@ formThing.addEventListener("submit", async (event) => {
                 Your complaint ID is ${complaint.id}.
         </div>`;
 
-        complaintForm.reset();
+        formThing.reset();
         imagePreview.style.display = "none";
     }
 
